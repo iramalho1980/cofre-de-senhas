@@ -271,43 +271,35 @@ svg{width:18px;height:18px;flex:none;display:block}
 
 <!-- ===================== LOGIN ===================== -->
 <main id="auth" class="hidden">
-  <div class="auth-card glass">
+  <form class="auth-card glass" id="authForm" autocomplete="on" novalidate>
     <div class="brand-mark" id="authIcon"></div>
-    <h1>Bem-vindo de volta</h1>
-    <p class="sub">Entre com sua conta do GitHub para acessar seu cofre de senhas</p>
-    <div class="err" id="authErr" role="alert"></div>
-    <button class="btn primary block" id="ghBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      <span>Entrar com GitHub</span>
-    </button>
-    <div class="note">Sem digitar e-mail ou senha de login: o GitHub confirma quem você é. Suas senhas são criptografadas com uma senha do cofre que só você conhece.</div>
-  </div>
-</main>
+    <h1 id="authTitle">Bem-vindo de volta</h1>
+    <p class="sub" id="authSub">Entre no seu cofre de senhas</p>
 
-<!-- ===================== SENHA DO COFRE ===================== -->
-<main id="vault" class="hidden" style="min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px">
-  <form class="auth-card glass" id="vaultForm" novalidate>
-    <div class="brand-mark" id="vaultIcon"></div>
-    <h1 id="vaultTitle">Desbloquear cofre</h1>
-    <p class="sub" id="vaultSub"></p>
     <div class="field">
-      <label for="vpass">Senha do cofre</label>
+      <label for="email">Usuário (e-mail)</label>
+      <div class="input"><input id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="voce@empresa.com"></div>
+    </div>
+    <div class="field">
+      <label for="pass">Senha</label>
       <div class="input">
-        <input id="vpass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="••••••••••••">
-        <button class="icon-btn" type="button" data-eye="vpass" aria-label="Mostrar senha"></button>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••••••">
+        <button class="icon-btn" type="button" data-eye="pass" aria-label="Mostrar senha"></button>
       </div>
     </div>
-    <div class="field hidden" id="vconfirmWrap">
-      <label for="vpass2">Confirmar senha do cofre</label>
-      <div class="input"><input id="vpass2" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" placeholder="••••••••••••"></div>
+    <div class="field hidden" id="confirmWrap">
+      <label for="pass2">Confirmar senha</label>
+      <div class="input"><input id="pass2" type="password" autocomplete="new-password" placeholder="••••••••••••"></div>
     </div>
+
     <div class="auth-row">
-      <label class="check"><input type="checkbox" id="vremember" checked><span class="box" data-ic="check"></span>Lembrar neste aparelho</label>
+      <label class="check"><input type="checkbox" id="remember" checked><span class="box" data-ic="check"></span>Lembrar de mim</label>
     </div>
-    <div class="err" id="vErr" role="alert"></div>
-    <button class="btn primary block" id="vBtn" type="submit"><span id="vBtnTxt">Desbloquear</span><span data-ic="arrow"></span></button>
-    <div class="auth-foot"><button type="button" class="link" id="vLogout">Sair da conta GitHub</button></div>
-    <div class="note hidden" id="vNote">A senha do cofre não pode ser recuperada. Se você a esquecer, as senhas guardadas não poderão ser lidas. Use a mesma senha em todos os seus aparelhos.</div>
+    <div class="err" id="authErr" role="alert"></div>
+    <button class="btn primary block" id="authBtn" type="submit"><span id="authBtnTxt">Entrar no cofre</span><span data-ic="arrow"></span></button>
+
+    <div class="auth-foot"><span id="authSwitchTxt">Novo por aqui?</span> <button type="button" class="link" id="authSwitch">Criar uma conta</button></div>
+    <div class="note" id="authNote">Sua senha criptografa tudo no seu aparelho antes de salvar e não pode ser recuperada. Guarde-a bem.</div>
   </form>
 </main>
 
@@ -377,8 +369,8 @@ svg{width:18px;height:18px;flex:none;display:block}
    seus dados é a criptografia + as regras (RLS) do banco.
    ============================================================ */
 const CONFIG = {
-  url: '',
-  key: ''
+  url: 'https://opqyldncjjkzsowbujbl.supabase.co',
+  key: 'sb_publishable_aLkmo74Uyk5HY-nZyg_lwg_Tb_6vMlP'
 };
 
 const $ = (s, r=document) => r.querySelector(s);
@@ -407,14 +399,19 @@ function hydrateIcons(root=document){
 
 /*CRYPTO-START*/
 const te = new TextEncoder(), td = new TextDecoder();
+const toHex = u8 => Array.from(u8, b => b.toString(16).padStart(2, '0')).join('');
 function b64enc(u8){ let s = ''; for(let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
 function b64dec(str){ const s = atob(str); const u = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 
-async function deriveKey(userId, password){
-  const base = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey(
-    {name:'PBKDF2', hash:'SHA-256', salt: te.encode('cofre-senhas-v2:' + userId), iterations: 600000},
-    base, {name:'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+async function deriveKeys(email, password){
+  const base = await crypto.subtle.importKey('raw', te.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const master = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt: te.encode('cofre-senhas-v1:' + email), iterations: 600000}, base, 256);
+  const hk = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveBits']);
+  const part = info => crypto.subtle.deriveBits({name:'HKDF', hash:'SHA-256', salt: new Uint8Array(0), info: te.encode(info)}, hk, 256);
+  const encBits = await part('cofre-enc');
+  const authBits = await part('cofre-auth');
+  const key = await crypto.subtle.importKey('raw', encBits, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  return { key, authPass: toHex(new Uint8Array(authBits)) };
 }
 async function seal(key, obj){
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -436,7 +433,8 @@ async function idbGet(k){ const d = await idb(); return new Promise((res, rej) =
 async function idbDel(k){ try { const d = await idb(); return new Promise(res => { const t = d.transaction('k', 'readwrite'); t.objectStore('k').delete(k); t.oncomplete = () => res(); t.onerror = () => res(); }); } catch(e){} }
 
 /* ---------- estado ---------- */
-let sess = null;      // {access, refresh, exp, user:{id, name}}
+let sess = null;      // {access, refresh, exp, user:{email}}
+let persisted = false;
 let KEY = null;       // CryptoKey AES-GCM (nunca sai do aparelho)
 const state = { groups: [], entries: [], filter: 'all', q: '', revealed: new Set(), loadedAt: 0 };
 const EMOJIS = ['🔑','⭐','🛒','🏦','💼','🏠','🎮','📱','✉️','🎓','✈️','❤️','💳','🎬','🛠️','🔒'];
@@ -477,7 +475,7 @@ async function ensureFresh(){
 }
 function setSession(r){
   sess = {access: r.access_token, refresh: r.refresh_token, exp: Date.now() + (r.expires_in || 3600) * 1000, user: sess && sess.user};
-  localStorage.setItem('cofre_sb', JSON.stringify(sess));
+  if(persisted) localStorage.setItem('cofre_sb', JSON.stringify(sess));
 }
 
 async function sb(path, {method='GET', body, auth=true, prefer}={}){
@@ -572,38 +570,23 @@ function strength(p){
 }
 const groupById = id => state.groups.find(g => g.id === id);
 
-/* ---------- telas: configuração / login / cofre / app ---------- */
-let vaultMeta = null, vaultCreating = false;
-function hideAll(){ ['#setup', '#auth', '#vault', '#app'].forEach(s => $(s).classList.add('hidden')); }
+/* ---------- telas: configuração / login / app ---------- */
+function hideAll(){ ['#setup', '#auth', '#app'].forEach(s => $(s).classList.add('hidden')); }
 function showSetup(){ hideAll(); $('#setup').classList.remove('hidden'); }
 function showAuth(msg){
   hideAll();
   $('#auth').classList.remove('hidden');
+  $('#pass').value = ''; $('#pass2').value = '';
   $('#authErr').textContent = msg || '';
-  $('#ghBtn').disabled = false;
-}
-function showVault(creating){
-  vaultCreating = creating;
-  hideAll(); $('#vault').classList.remove('hidden');
-  $('#vaultTitle').textContent = creating ? 'Crie a senha do cofre' : 'Desbloquear cofre';
-  $('#vaultSub').textContent = creating ? 'Ela criptografa suas senhas antes de salvar. Só você a conhece.' : 'Olá, ' + sess.user.name + '! Digite a senha do cofre.';
-  $('#vconfirmWrap').classList.toggle('hidden', !creating);
-  $('#vNote').classList.toggle('hidden', !creating);
-  $('#vpass').autocomplete = creating ? 'new-password' : 'current-password';
-  $('#vpass').value = ''; $('#vpass2').value = ''; $('#vErr').textContent = '';
-  $('#vBtnTxt').textContent = creating ? 'Criar cofre' : 'Desbloquear';
-  setTimeout(() => $('#vpass').focus(), 50);
 }
 function showApp(){
   hideAll();
   $('#app').classList.remove('hidden');
-  $('#userEmail').textContent = sess && sess.user ? '@' + sess.user.name : '';
+  $('#userEmail').textContent = sess && sess.user ? sess.user.email : '';
 }
 function dropSession(){
-  const uid = sess && sess.user && sess.user.id;
-  sess = null; KEY = null; vaultMeta = null;
-  localStorage.removeItem('cofre_sb');
-  if(uid) idbDel('key:' + uid);
+  sess = null; KEY = null; persisted = false;
+  localStorage.removeItem('cofre_sb'); idbDel('key');
   state.entries = []; state.groups = []; state.revealed.clear();
 }
 
@@ -617,67 +600,46 @@ $('#setupForm').addEventListener('submit', e => {
   showAuth();
 });
 
-/* ----- login com GitHub (via Supabase Auth) ----- */
-$('#ghBtn').addEventListener('click', () => {
-  if(location.protocol === 'file:' || location.origin === 'null'){
-    $('#authErr').textContent = 'Para entrar com o GitHub, abra o app pelo endereço publicado (https) ou por um servidor local, e não pelo arquivo direto.';
-    return;
-  }
-  $('#ghBtn').disabled = true;
-  const redirect = location.origin + location.pathname.replace(/index\.html$/, '');
-  location.href = cfg().url + '/auth/v1/authorize?provider=github&redirect_to=' + encodeURIComponent(redirect);
-});
-
-async function handleOAuthReturn(){
-  const hp = new URLSearchParams(location.hash.replace(/^#/, ''));
-  const qp = new URLSearchParams(location.search);
-  const error = hp.get('error_description') || hp.get('error') || qp.get('error_description') || qp.get('error');
-  const access = hp.get('access_token');
-  if(!error && !access) return null;
-  history.replaceState(null, '', location.pathname);
-  if(error) return {error};
-  sess = {access, refresh: hp.get('refresh_token'), exp: Date.now() + (Number(hp.get('expires_in')) || 3600) * 1000, user: null};
-  const u = await sb('/auth/v1/user');
-  const md = u.user_metadata || {};
-  sess.user = {id: u.id, name: md.user_name || md.preferred_username || md.name || u.email || 'GitHub'};
-  localStorage.setItem('cofre_sb', JSON.stringify(sess));
-  return {ok: true};
+let mode = 'login';
+function setMode(m){
+  mode = m;
+  const reg = m === 'register';
+  $('#authTitle').textContent = reg ? 'Criar sua conta' : 'Bem-vindo de volta';
+  $('#authSub').textContent = reg ? 'Escolha um usuário (e-mail) e uma senha' : 'Entre no seu cofre de senhas';
+  $('#authBtnTxt').textContent = reg ? 'Criar conta' : 'Entrar no cofre';
+  $('#authSwitchTxt').textContent = reg ? 'Já tem conta?' : 'Novo por aqui?';
+  $('#authSwitch').textContent = reg ? 'Entrar' : 'Criar uma conta';
+  $('#confirmWrap').classList.toggle('hidden', !reg);
+  $('#authNote').classList.toggle('hidden', !reg);
+  $('#pass').autocomplete = reg ? 'new-password' : 'current-password';
+  $('#authErr').textContent = '';
 }
+$('#authSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
 
-/* ----- senha do cofre (criptografia) ----- */
-async function proceedAfterLogin(){
-  try { const k = await idbGet('key:' + sess.user.id); if(k){ KEY = k; await enterApp(); return; } } catch(e){ if(KEY === null) { /* pede a senha */ } else throw e; }
-  const meta = await sb('/rest/v1/cofre_meta?select=data');
-  vaultMeta = meta.length ? meta[0].data : null;
-  showVault(!vaultMeta);
-}
-
-$('#vaultForm').addEventListener('submit', async e => {
+$('#authForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const err = $('#vErr'); err.textContent = '';
-  const pass = $('#vpass').value;
-  if(!pass){ err.textContent = 'Digite a senha do cofre.'; return; }
+  const err = $('#authErr'); err.textContent = '';
+  const email = $('#email').value.trim().toLowerCase(), pass = $('#pass').value;
+  if(!email || !pass){ err.textContent = 'Preencha usuário e senha.'; return; }
   if(!window.crypto || !crypto.subtle){ err.textContent = 'Este navegador exige uma conexão segura (https) para criptografar.'; return; }
-  if(vaultCreating){
-    if(pass.length < 8){ err.textContent = 'A senha do cofre precisa ter pelo menos 8 caracteres.'; return; }
-    if(pass !== $('#vpass2').value){ err.textContent = 'As senhas não conferem.'; return; }
+  if(mode === 'register'){
+    if(pass.length < 8){ err.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+    if(pass !== $('#pass2').value){ err.textContent = 'As senhas não conferem.'; return; }
   }
-  const btn = $('#vBtn'); btn.disabled = true;
-  const txt = $('#vBtnTxt'), old = txt.textContent; txt.textContent = 'Aguarde…';
+  const btn = $('#authBtn'); btn.disabled = true;
+  const txt = $('#authBtnTxt'), old = txt.textContent; txt.textContent = 'Aguarde…';
+  const remember = $('#remember').checked;
   try {
-    const key = await deriveKey(sess.user.id, pass);
-    if(vaultCreating){
-      await sb('/rest/v1/cofre_meta', {method:'POST', body:{data: await seal(key, {check: 'cofre-ok'})}});
-    } else {
-      let ok = false;
-      try { ok = (await unseal(key, vaultMeta)).check === 'cofre-ok'; } catch(ex){}
-      if(!ok) throw new Error('Senha do cofre incorreta.');
-    }
-    KEY = key;
-    if($('#vremember').checked){ try { await idbSet('key:' + sess.user.id, KEY); } catch(ex){} }
-    $('#vpass').value = ''; $('#vpass2').value = '';
+    const {key, authPass} = await deriveKeys(email, pass);
+    const r = await sb(mode === 'register' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', {method:'POST', auth:false, body:{email, password: authPass}});
+    if(!r || !r.access_token) throw new Error('Conta criada! Confirme o e-mail que você recebeu e depois entre.');
+    KEY = key; persisted = remember;
+    sess = {user: {email}};
+    setSession(r);
+    if(remember){ try { await idbSet('key', KEY); } catch(ex){ persisted = false; localStorage.removeItem('cofre_sb'); } }
+    $('#pass').value = ''; $('#pass2').value = '';
     await enterApp();
-  } catch(ex){ err.textContent = ex.message; KEY = null; }
+  } catch(ex){ err.textContent = ex.message; }
   btn.disabled = false; txt.textContent = old;
 });
 
@@ -691,12 +653,10 @@ document.addEventListener('click', e => {
   }
 });
 
-async function doLogout(){
+$('#logout').addEventListener('click', async () => {
   try { if(sess) await fetch(cfg().url + '/auth/v1/logout', {method:'POST', headers:{apikey: cfg().key, Authorization: 'Bearer ' + sess.access}}); } catch(e){}
-  dropSession(); showAuth();
-}
-$('#logout').addEventListener('click', doLogout);
-$('#vLogout').addEventListener('click', doLogout);
+  dropSession(); setMode('login'); showAuth();
+});
 $('#sync').addEventListener('click', async () => { try { await refresh(); toast('Atualizado!'); } catch(ex){ toast(ex.message, true); } });
 document.addEventListener('visibilitychange', () => {
   if(document.visibilityState === 'visible' && sess && KEY && Date.now() - state.loadedAt > 60000 && $('#modal').classList.contains('hidden')) refresh().catch(() => {});
@@ -948,23 +908,21 @@ function openEntryModal(entry){
 /* ---------- início ---------- */
 hydrateIcons();
 $('#authIcon').innerHTML = ic('lock');
-$('#vaultIcon').innerHTML = ic('lock');
 $('#setupIcon').innerHTML = ic('lock');
+setMode('login');
 (async function init(){
   if(!configured()){ showSetup(); return; }
   try {
-    const ret = await handleOAuthReturn();
-    if(ret && ret.error){ showAuth('Não foi possível entrar com o GitHub: ' + ret.error); return; }
-    if(!sess){
-      const saved = JSON.parse(localStorage.getItem('cofre_sb') || 'null');
-      if(saved && saved.user && saved.refresh) sess = saved;
+    const saved = JSON.parse(localStorage.getItem('cofre_sb') || 'null');
+    const key = saved ? await idbGet('key') : null;
+    if(saved && saved.user && key){
+      sess = saved; KEY = key; persisted = true;
+      await ensureFresh();
+      await enterApp();
+      return;
     }
-    if(sess){ await ensureFresh(); await proceedAfterLogin(); return; }
-  } catch(e){
-    if(sess === null){ showAuth(e.message); } else { showAuth(e.message); }
-    return;
-  }
-  showAuth();
+  } catch(e){ /* cai para o login */ }
+  if($('#app').classList.contains('hidden')) showAuth();
 })();
 })();
 </script>
