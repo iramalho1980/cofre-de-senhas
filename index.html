@@ -412,6 +412,130 @@ html[data-skin="fitness"] #toast.bad{background:rgba(8,40,50,.96);color:#ff8a9a;
 @media (max-width:640px){
   html[data-skin="fitness"] .sheet{border-radius:26px 26px 0 0}
 }
+
+/* ===== skin Glass Branco (claro + vidro) ===== */
+html[data-skin="branco"]{color-scheme:light;--bg:#eef2f8;--text:#1d2b3a;--muted:#66788c;--accent:#2f86d6;--accent-2:#3498db;--glass:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.75);--line:rgba(30,60,100,.1);--field:rgba(255,255,255,.72);--danger:#d6384f}
+html[data-skin="branco"] body::before{background:radial-gradient(55% 45% at 8% 0%,rgba(52,152,219,.3),transparent 70%),radial-gradient(50% 45% at 100% 92%,rgba(131,96,195,.24),transparent 70%),radial-gradient(40% 30% at 88% 8%,rgba(46,191,145,.2),transparent 70%),linear-gradient(180deg,#f7f9fd,#e8edf6)}
+html[data-skin="branco"] .glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 32px rgba(31,60,110,.13),inset 0 1px 0 rgba(255,255,255,.95)}
+html[data-skin="branco"] .topbar{background:rgba(255,255,255,.6);border-bottom-color:rgba(255,255,255,.8)}
+html[data-skin="branco"] #modal{background:rgba(40,60,90,.3)}
+html[data-skin="branco"] .sheet{background:rgba(255,255,255,.86)}
+html[data-skin="branco"] .brand-mark{background:linear-gradient(135deg,#3498db,#2c6aa8);color:#fff;border:0;box-shadow:0 6px 18px rgba(52,152,219,.35)}
+html[data-skin="branco"] .btn.primary,html[data-skin="branco"] .fab{background:linear-gradient(135deg,#3fa6e6,#2c6aa8);color:#fff;box-shadow:0 8px 22px rgba(52,152,219,.38)}
+html[data-skin="branco"] .fab{box-shadow:0 12px 30px rgba(52,152,219,.45),inset 0 0 0 1px rgba(255,255,255,.3)}
+html[data-skin="branco"] .btn.primary:hover{filter:brightness(1.06);box-shadow:0 10px 28px rgba(52,152,219,.5)}
+html[data-skin="branco"] .btn.ghost{background:rgba(255,255,255,.75);border:1px solid rgba(30,60,100,.1);color:var(--text)}
+html[data-skin="branco"] .btn.ghost:hover{background:#fff}
+html[data-skin="branco"] .btn.danger{background:rgba(214,56,79,.08);border-color:rgba(214,56,79,.25)}
+html[data-skin="branco"] .gcard.active{background:linear-gradient(135deg,#3fa6e6,#2c6aa8);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(52,152,219,.35)}
+html[data-skin="branco"] .gcard.active .ct{color:rgba(255,255,255,.82)}
+html[data-skin="branco"] .gcard.new{background:transparent;border:1.5px dashed rgba(30,60,100,.25);box-shadow:none}
+html[data-skin="branco"] .gcard:hover,html[data-skin="branco"] .item:hover{border-color:rgba(52,152,219,.45)}
+html[data-skin="branco"] .item.open{border-color:rgba(52,152,219,.55);background:rgba(255,255,255,.82)}
+html[data-skin="branco"] .item.open .chev{color:#3498db}
+html[data-skin="branco"] .item .av{background:rgba(52,152,219,.12);border-color:transparent}
+html[data-skin="branco"] .input{border:1px solid rgba(30,60,100,.1)}
+html[data-skin="branco"] .input:focus-within{border-color:rgba(52,152,219,.75);box-shadow:0 0 0 3px rgba(52,152,219,.18)}
+html[data-skin="branco"] .input select{color-scheme:light}
+html[data-skin="branco"] .input select option{background:#fff;color:#1d2b3a}
+html[data-skin="branco"] .input input::placeholder{color:#9aa9b8}
+html[data-skin="branco"] .check .box{border-color:rgba(30,60,100,.25)}
+html[data-skin="branco"] .check input:checked+.box{background:#3498db;border-color:#3498db;box-shadow:none}
+html[data-skin="branco"] .check .box svg{color:#fff}
+html[data-skin="branco"] .icon-btn:hover{color:var(--accent);background:rgba(52,152,219,.1)}
+html[data-skin="branco"] .field>label,html[data-skin="branco"] .lbl,html[data-skin="branco"] .check,html[data-skin="branco"] .sheet p{color:#3a4b5d}
+html[data-skin="branco"] .section-title h2,html[data-skin="branco"] .list-head{color:#2a3a4b}
+html[data-skin="branco"] .row .val{color:#1d2b3a}
+html[data-skin="branco"] .row .val.dots{color:#7a8b9c}
+html[data-skin="branco"] .note{color:#7a8b9c}
+html[data-skin="branco"] .link{color:var(--accent)}
+html[data-skin="branco"] .strength .bar{background:rgba(30,60,100,.1)}
+html[data-skin="branco"] .skin-opt .ok{background:#3498db;color:#fff}
+html[data-skin="branco"] .skin-opt.on{border-color:#3498db}
+html[data-skin="branco"] #toast{background:rgba(255,255,255,.94);color:#1d2b3a;border-color:rgba(52,152,219,.4);box-shadow:0 8px 24px rgba(31,60,110,.18)}
+html[data-skin="branco"] #toast.bad{color:#d6384f;border-color:rgba(214,56,79,.4)}
+
+/* ===== skin oceano (degradê + vidro) ===== */
+html[data-skin="oceano"]{--bg:#2c3e50;--text:#fff;--muted:rgba(255,255,255,.74);--accent:#fff;--accent-2:#fff;--glass:rgba(255,255,255,.13);--glass-strong:rgba(255,255,255,.2);--line:rgba(255,255,255,.26);--field:rgba(10,25,50,.28);--danger:#ffb3bd}
+html[data-skin="oceano"] body::before{background:radial-gradient(60% 40% at 20% 0%,rgba(255,255,255,.2),transparent 70%),linear-gradient(to right,#3498db,#2c3e50)}
+html[data-skin="oceano"] .glass{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 32px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-skin="oceano"] .topbar{background:rgba(255,255,255,.1);border-bottom-color:rgba(255,255,255,.18)}
+html[data-skin="oceano"] #modal{background:rgba(10,20,40,.38)}
+html[data-skin="oceano"] .sheet{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+html[data-skin="oceano"] .brand-mark{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+html[data-skin="oceano"] .btn.primary,html[data-skin="oceano"] .fab{background:#fff;color:#2c3e50;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+html[data-skin="oceano"] .fab{box-shadow:0 12px 30px rgba(0,0,0,.28)}
+html[data-skin="oceano"] .btn.primary:hover{filter:none;background:#f3f6fb;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+html[data-skin="oceano"] .btn.ghost{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22)}
+html[data-skin="oceano"] .btn.ghost:hover{background:rgba(255,255,255,.26)}
+html[data-skin="oceano"] .btn.danger{background:rgba(255,120,140,.2);color:#ffd3d9;border-color:rgba(255,160,175,.4)}
+html[data-skin="oceano"] .gcard.active{background:rgba(255,255,255,.92);color:#2c3e50;border-color:transparent;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+html[data-skin="oceano"] .gcard.active .ct{color:#2c3e50;opacity:.72}
+html[data-skin="oceano"] .gcard.new{background:transparent;border:1.5px dashed rgba(255,255,255,.45);box-shadow:none}
+html[data-skin="oceano"] .gcard:hover,html[data-skin="oceano"] .item:hover{border-color:rgba(255,255,255,.55)}
+html[data-skin="oceano"] .item.open{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.2)}
+html[data-skin="oceano"] .item.open .chev{color:#fff}
+html[data-skin="oceano"] .item .av{background:rgba(255,255,255,.2);border-color:transparent}
+html[data-skin="oceano"] .input{border-color:rgba(255,255,255,.22)}
+html[data-skin="oceano"] .input:focus-within{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+html[data-skin="oceano"] .input select option{background:#2c4a63;color:#fff}
+html[data-skin="oceano"] .input input::placeholder{color:rgba(255,255,255,.5)}
+html[data-skin="oceano"] .check .box{border-color:rgba(255,255,255,.4)}
+html[data-skin="oceano"] .check input:checked+.box{background:#fff;border-color:#fff;box-shadow:none}
+html[data-skin="oceano"] .check .box svg{color:#2c3e50}
+html[data-skin="oceano"] .icon-btn:hover{color:#fff;background:rgba(255,255,255,.2)}
+html[data-skin="oceano"] .field>label,html[data-skin="oceano"] .lbl,html[data-skin="oceano"] .check,html[data-skin="oceano"] .sheet p,html[data-skin="oceano"] .section-title h2,html[data-skin="oceano"] .list-head,html[data-skin="oceano"] .row .val{color:#fff}
+html[data-skin="oceano"] .row .val.dots{color:rgba(255,255,255,.75)}
+html[data-skin="oceano"] .note{color:rgba(255,255,255,.72)}
+html[data-skin="oceano"] .link{color:#fff;text-decoration:underline}
+html[data-skin="oceano"] .strength .bar{background:rgba(255,255,255,.22)}
+html[data-skin="oceano"] .skin-opt .ok{background:#fff;color:#2c3e50}
+html[data-skin="oceano"] .skin-opt.on{border-color:#fff}
+html[data-skin="oceano"] #toast{background:rgba(15,25,50,.82);color:#fff;border-color:rgba(255,255,255,.3)}
+html[data-skin="oceano"] #toast.bad{color:#ffb3bd;border-color:rgba(255,179,189,.5)}
+html[data-skin="oceano"] body{text-shadow:0 1px 2px rgba(0,0,0,.12)}
+html[data-skin="oceano"] .btn.primary,html[data-skin="oceano"] .btn.primary *,html[data-skin="oceano"] .fab,html[data-skin="oceano"] .gcard.active,html[data-skin="oceano"] .gcard.active *{text-shadow:none}
+
+/* ===== skin aurora (degradê + vidro) ===== */
+html[data-skin="aurora"]{--bg:#8360c3;--text:#fff;--muted:rgba(255,255,255,.74);--accent:#fff;--accent-2:#fff;--glass:rgba(35,20,85,.2);--glass-strong:rgba(255,255,255,.2);--line:rgba(255,255,255,.26);--field:rgba(30,15,70,.28);--danger:#ffb3bd}
+html[data-skin="aurora"] body::before{background:radial-gradient(60% 40% at 20% 0%,rgba(255,255,255,.2),transparent 70%),linear-gradient(to right,#2ebf91,#8360c3)}
+html[data-skin="aurora"] .glass{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 32px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-skin="aurora"] .topbar{background:rgba(255,255,255,.1);border-bottom-color:rgba(255,255,255,.18)}
+html[data-skin="aurora"] #modal{background:rgba(10,20,40,.38)}
+html[data-skin="aurora"] .sheet{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+html[data-skin="aurora"] .brand-mark{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+html[data-skin="aurora"] .btn.primary,html[data-skin="aurora"] .fab{background:#fff;color:#4a2f86;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+html[data-skin="aurora"] .fab{box-shadow:0 12px 30px rgba(0,0,0,.28)}
+html[data-skin="aurora"] .btn.primary:hover{filter:none;background:#f3f6fb;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+html[data-skin="aurora"] .btn.ghost{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22)}
+html[data-skin="aurora"] .btn.ghost:hover{background:rgba(255,255,255,.26)}
+html[data-skin="aurora"] .btn.danger{background:rgba(255,120,140,.2);color:#ffd3d9;border-color:rgba(255,160,175,.4)}
+html[data-skin="aurora"] .gcard.active{background:rgba(255,255,255,.92);color:#4a2f86;border-color:transparent;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+html[data-skin="aurora"] .gcard.active .ct{color:#4a2f86;opacity:.72}
+html[data-skin="aurora"] .gcard.new{background:transparent;border:1.5px dashed rgba(255,255,255,.45);box-shadow:none}
+html[data-skin="aurora"] .gcard:hover,html[data-skin="aurora"] .item:hover{border-color:rgba(255,255,255,.55)}
+html[data-skin="aurora"] .item.open{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.2)}
+html[data-skin="aurora"] .item.open .chev{color:#fff}
+html[data-skin="aurora"] .item .av{background:rgba(255,255,255,.2);border-color:transparent}
+html[data-skin="aurora"] .input{border-color:rgba(255,255,255,.22)}
+html[data-skin="aurora"] .input:focus-within{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+html[data-skin="aurora"] .input select option{background:#5d46a0;color:#fff}
+html[data-skin="aurora"] .input input::placeholder{color:rgba(255,255,255,.5)}
+html[data-skin="aurora"] .check .box{border-color:rgba(255,255,255,.4)}
+html[data-skin="aurora"] .check input:checked+.box{background:#fff;border-color:#fff;box-shadow:none}
+html[data-skin="aurora"] .check .box svg{color:#4a2f86}
+html[data-skin="aurora"] .icon-btn:hover{color:#fff;background:rgba(255,255,255,.2)}
+html[data-skin="aurora"] .field>label,html[data-skin="aurora"] .lbl,html[data-skin="aurora"] .check,html[data-skin="aurora"] .sheet p,html[data-skin="aurora"] .section-title h2,html[data-skin="aurora"] .list-head,html[data-skin="aurora"] .row .val{color:#fff}
+html[data-skin="aurora"] .row .val.dots{color:rgba(255,255,255,.75)}
+html[data-skin="aurora"] .note{color:rgba(255,255,255,.72)}
+html[data-skin="aurora"] .link{color:#fff;text-decoration:underline}
+html[data-skin="aurora"] .strength .bar{background:rgba(255,255,255,.22)}
+html[data-skin="aurora"] .skin-opt .ok{background:#fff;color:#4a2f86}
+html[data-skin="aurora"] .skin-opt.on{border-color:#fff}
+html[data-skin="aurora"] #toast{background:rgba(15,25,50,.82);color:#fff;border-color:rgba(255,255,255,.3)}
+html[data-skin="aurora"] #toast.bad{color:#ffb3bd;border-color:rgba(255,179,189,.5)}
+html[data-skin="aurora"] body{text-shadow:0 1px 2px rgba(0,0,0,.12)}
+html[data-skin="aurora"] .btn.primary,html[data-skin="aurora"] .btn.primary *,html[data-skin="aurora"] .fab,html[data-skin="aurora"] .gcard.active,html[data-skin="aurora"] .gcard.active *{text-shadow:none}
 </style>
 </head>
 <body>
@@ -1061,7 +1185,10 @@ function openEntryModal(entry){
 const SKINS = [
   {id: 'menta', name: 'Menta Glass', desc: 'Vidro escuro com brilho verde-menta', theme: '#06090b', sw: ['#06090b', '#2ee6b6', '#7b61ff']},
   {id: 'oneui', name: 'One UI', desc: 'Cinza suave com cartões em pílula', theme: '#2b2b2d', sw: ['#2b2b2d', '#e8e8e8', '#47474a']},
-  {id: 'fitness', name: 'Fitness', desc: 'Azul-petróleo com coral e verde', theme: '#0b2f3a', sw: ['#0b2f3a', '#ff8a7a', '#3dd598']}
+  {id: 'fitness', name: 'Fitness', desc: 'Azul-petróleo com coral e verde', theme: '#0b2f3a', sw: ['#0b2f3a', '#ff8a7a', '#3dd598']},
+  {id: 'branco', name: 'Glass Branco', desc: 'Fundo claro com vidro translúcido', theme: '#eef2f8', sw: ['#ffffff', '#3498db', '#8360c3']},
+  {id: 'oceano', name: 'Oceano', desc: 'Degradê azul com vidro', theme: '#2c3e50', sw: ['#3498db', '#2c3e50', '#ffffff']},
+  {id: 'aurora', name: 'Aurora', desc: 'Degradê verde e roxo com vidro', theme: '#8360c3', sw: ['#2ebf91', '#8360c3', '#ffffff']}
 ];
 function currentSkin(){ return document.documentElement.dataset.skin || 'menta'; }
 function applySkin(id){
