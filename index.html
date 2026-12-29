@@ -536,6 +536,80 @@ html[data-skin="aurora"] #toast{background:rgba(15,25,50,.82);color:#fff;border-
 html[data-skin="aurora"] #toast.bad{color:#ffb3bd;border-color:rgba(255,179,189,.5)}
 html[data-skin="aurora"] body{text-shadow:0 1px 2px rgba(0,0,0,.12)}
 html[data-skin="aurora"] .btn.primary,html[data-skin="aurora"] .btn.primary *,html[data-skin="aurora"] .fab,html[data-skin="aurora"] .gcard.active,html[data-skin="aurora"] .gcard.active *{text-shadow:none}
+
+/* ===== v4: layout premium para celular, iPhone e iPad ===== */
+:root{--avs:70%;--avl:78%}
+html[data-skin="branco"]{--avl:34%}
+html[data-skin="oneui"],html[data-skin="oceano"],html[data-skin="aurora"]{--avs:0%;--avl:96%}
+
+.topbar{align-items:center;flex-wrap:nowrap;gap:10px;padding-bottom:10px}
+.brand{margin-right:0;flex:none}
+.brand-txt{display:none}
+.search{order:0;flex:1 1 auto;max-width:none;min-width:0}
+.search .input input{height:42px}
+.avatar-btn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:500;font-size:16px;background:var(--glass-strong);border:1px solid var(--line);color:var(--text);transition:transform .15s,background .2s}
+.avatar-btn:active{transform:scale(.93)}
+
+.page-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 4px 10px}
+.page-head h1{margin:0;font-size:30px;font-weight:500;letter-spacing:-.4px}
+.page-head .muted{color:var(--muted);font-size:13.5px}
+
+.groups{gap:8px;padding-top:2px;padding-bottom:10px}
+.gcard{flex-direction:row;align-items:center;gap:8px;min-width:0;height:44px;padding:0 14px 0 12px;border-radius:999px}
+.gcard .em{font-size:17px;line-height:1}
+.gcard .nm{font-size:14.5px;max-width:150px}
+.gcard .ct{display:grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:rgba(255,255,255,.1);font-size:12px;color:var(--muted)}
+.gcard.new{min-width:0;padding:0 16px 0 12px;gap:6px}
+.gcard.new svg{width:18px;height:18px}
+.gcard.active .ct{background:rgba(255,255,255,.16)}
+html[data-skin="oneui"] .gcard.active .ct,html[data-skin="fitness"] .gcard.active .ct,html[data-skin="oceano"] .gcard.active .ct,html[data-skin="aurora"] .gcard.active .ct{background:rgba(0,0,0,.1)}
+html[data-skin="branco"] .gcard.active .ct{background:rgba(255,255,255,.24)}
+html[data-skin="branco"] .gcard .ct{background:rgba(30,60,100,.08)}
+
+.list-head{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;margin:6px 4px 10px}
+.list-head .em{font-size:15px}
+.items{grid-template-columns:1fr;gap:10px}
+.item{border-radius:20px}
+.item-head{min-height:68px;padding:12px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .15s}
+.item-head:active{background:rgba(255,255,255,.05)}
+.item-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:20px}
+.item .av{width:44px;height:44px;border-radius:14px;font-size:18px;font-weight:500;background:hsl(var(--h) var(--avs) 52% / .2);color:hsl(var(--h) var(--avs) var(--avl));border:1px solid hsl(var(--h) var(--avs) 60% / .22)}
+.item .ttl b{display:block;font-weight:400;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .ttl small{display:block;margin-top:2px;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item.open .ttl b{white-space:normal;overflow-wrap:anywhere}
+.item .quick{width:42px;height:42px;border-radius:50%;background:var(--glass-strong);color:var(--text);flex:none}
+.item .quick:hover{background:var(--glass-strong);color:var(--accent)}
+.item .quick svg{width:18px;height:18px}
+.item-body{padding:2px 12px 14px}
+
+.menu-user{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.menu-user .avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:500;font-size:19px;background:var(--glass-strong);border:1px solid var(--line)}
+.menu-user b{display:block;font-weight:400;font-size:15.5px;overflow-wrap:anywhere}
+.menu-user small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.menu-item{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border-radius:16px;background:var(--field);border:1px solid var(--line);margin-bottom:8px;font-size:16px;text-align:left;transition:background .15s}
+.menu-item:active{background:var(--glass-strong)}
+.menu-item svg{width:20px;height:20px;color:var(--accent)}
+.menu-item.danger,.menu-item.danger svg{color:var(--danger)}
+
+@media (hover:none){
+  .item:hover,.gcard:hover{transform:none}
+}
+@media (max-width:640px){
+  #app{padding:6px 14px 130px}
+}
+@media (min-width:768px){
+  #app{max-width:1120px;padding:8px 28px 140px}
+  .topbar{margin:0 -28px 8px;padding-left:28px;padding-right:28px}
+  .brand{margin-right:auto}
+  .brand-txt{display:block}
+  .search{flex:0 1 380px}
+  .page-head h1{font-size:36px}
+  .groups{flex-wrap:wrap;overflow:visible;margin:0;padding-left:0;padding-right:0}
+  .gcard{height:46px}
+  .items{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .item-head{min-height:76px}
+  .sheet{max-width:480px}
+}
 </style>
 </head>
 <body>
@@ -592,17 +666,15 @@ html[data-skin="aurora"] .btn.primary,html[data-skin="aurora"] .btn.primary *,ht
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" data-ic="lock"></div>
-      <div><b>Cofre de Senhas</b><small id="userEmail"></small></div>
+      <div class="brand-txt"><b>Cofre de Senhas</b><small id="userEmail"></small></div>
     </div>
     <div class="search">
-      <div class="input"><span data-ic="search"></span><input id="q" type="search" placeholder="Buscar senhas…" autocomplete="off"></div>
+      <div class="input"><span data-ic="search"></span><input id="q" type="search" placeholder="Buscar senhas…" autocomplete="off" enterkeyhint="search"></div>
     </div>
-    <button class="icon-btn" id="skinBtn" title="Aparência" aria-label="Aparência" data-ic="palette"></button>
-    <button class="icon-btn" id="sync" title="Atualizar" aria-label="Atualizar" data-ic="refresh"></button>
-    <button class="icon-btn" id="logout" title="Sair" aria-label="Sair" data-ic="logout"></button>
+    <button class="avatar-btn" id="menuBtn" aria-label="Menu da conta"><span id="avatarLetter">?</span></button>
   </header>
 
-  <div class="section-title"><h2>Grupos</h2><span class="muted" id="totalTxt"></span></div>
+  <div class="page-head"><h1>Senhas</h1><span class="muted" id="totalTxt"></span></div>
   <div class="groups" id="groups"></div>
 
   <div id="list"></div>
@@ -839,7 +911,9 @@ function showAuth(msg){
 function showApp(){
   hideAll();
   $('#app').classList.remove('hidden');
-  $('#userEmail').textContent = sess && sess.user ? sess.user.email : '';
+  const em = sess && sess.user ? sess.user.email : '';
+  $('#userEmail').textContent = em;
+  $('#avatarLetter').textContent = (em.charAt(0) || '?').toUpperCase();
 }
 function dropSession(){
   sess = null; KEY = null; persisted = false;
@@ -910,11 +984,11 @@ document.addEventListener('click', e => {
   }
 });
 
-$('#logout').addEventListener('click', async () => {
+async function doLogout(){
   try { if(sess) await fetch(cfg().url + '/auth/v1/logout', {method:'POST', headers:{apikey: cfg().key, Authorization: 'Bearer ' + sess.access}}); } catch(e){}
   dropSession(); setMode('login'); showAuth();
-});
-$('#sync').addEventListener('click', async () => { try { await refresh(); toast('Atualizado!'); } catch(ex){ toast(ex.message, true); } });
+}
+async function doSync(){ try { await refresh(); toast('Atualizado!'); } catch(ex){ toast(ex.message, true); } }
 document.addEventListener('visibilitychange', () => {
   if(document.visibilityState === 'visible' && sess && KEY && Date.now() - state.loadedAt > 60000 && $('#modal').classList.contains('hidden')) refresh().catch(() => {});
 });
@@ -937,11 +1011,11 @@ function renderAll(){ renderGroups(); renderList(); }
 
 function renderGroups(){
   const count = id => state.entries.filter(e => id === 'all' ? true : id === 'none' ? !e.group_id : e.group_id === id).length;
-  const card = (id, em, name) => `<button class="gcard glass${state.filter === id ? ' active' : ''}" data-g="${id}"><span class="em">${em}</span><span class="nm">${esc(name)}</span><span class="ct">${count(id)} ${count(id) === 1 ? 'senha' : 'senhas'}</span></button>`;
+  const card = (id, em, name) => `<button class="gcard glass${state.filter === id ? ' active' : ''}" data-g="${id}"><span class="em">${em}</span><span class="nm">${esc(name)}</span><span class="ct">${count(id)}</span></button>`;
   let html = card('all', '🗂️', 'Todas');
   html += state.groups.map(g => card(g.id, esc(g.emoji), g.name)).join('');
   if(count('none') > 0) html += card('none', '📄', 'Sem grupo');
-  html += `<button class="gcard glass new" data-g="new" aria-label="Novo grupo">${ic('plus')}<span class="ct" style="color:var(--accent)">Novo grupo</span></button>`;
+  html += `<button class="gcard glass new" data-g="new" aria-label="Novo grupo">${ic('plus')}<span class="nm">Novo grupo</span></button>`;
   $('#groups').innerHTML = html;
   $('#totalTxt').textContent = state.entries.length ? `${state.entries.length} ${state.entries.length === 1 ? 'senha salva' : 'senhas salvas'}` : '';
 }
@@ -956,6 +1030,9 @@ $('#groups').addEventListener('click', e => {
 function itemHtml(e, still){
   const open = state.open.has(e.id), shown = state.revealed.has(e.id);
   const g = groupById(e.group_id);
+  let hue = 0; for(const ch of (e.description || '?')) hue = (hue * 31 + ch.charCodeAt(0)) % 360;
+  const letter = esc(((e.description || '?').trim().charAt(0) || '?').toUpperCase());
+  const sub = e.username || (g ? g.name : 'Sem login');
   const body = !open ? '' : `<div class="item-body">
     ${e.username ? `<div class="row"><span class="tag">${ic('user').replace('<svg','<svg style="width:14px;height:14px;display:inline;vertical-align:-2px"')}</span><span class="val">${esc(e.username)}</span><button class="icon-btn" data-act="copyu" title="Copiar login" aria-label="Copiar login">${ic('copy')}</button></div>` : ''}
     <div class="row">
@@ -968,8 +1045,13 @@ function itemHtml(e, still){
       <button class="btn danger" data-act="del">${ic('trash')}Excluir</button>
     </div>
   </div>`;
-  return `<article class="item glass${open ? ' open' : ''}" data-id="${e.id}"${still ? ' style="animation:none"' : ''}>
-    <button class="item-head" data-act="toggle" aria-expanded="${open}"><span class="av">${g ? esc(g.emoji) : '🔑'}</span><span class="ttl">${esc(e.description)}</span><span class="chev">${ic('chev')}</span></button>${body}
+  return `<article class="item glass${open ? ' open' : ''}" data-id="${e.id}" style="--h:${hue}${still ? ';animation:none' : ''}">
+    <div class="item-head" role="button" tabindex="0" data-act="toggle" aria-expanded="${open}">
+      <span class="av">${letter}</span>
+      <span class="ttl"><b>${esc(e.description)}</b><small>${esc(sub)}</small></span>
+      <button class="icon-btn quick" data-act="copyp" title="Copiar senha" aria-label="Copiar senha de ${esc(e.description)}">${ic('copy')}</button>
+      <span class="chev">${ic('chev')}</span>
+    </div>${body}
   </article>`;
 }
 
@@ -1212,8 +1294,29 @@ function openSkinModal(){
   }));
   $('#skinClose', m).addEventListener('click', closeModal);
 }
-$('#skinBtn').addEventListener('click', openSkinModal);
 applySkin(currentSkin());
+
+/* ---------- menu da conta ---------- */
+function openMenuModal(){
+  const em = sess && sess.user ? sess.user.email : '';
+  const m = openModal(`
+    <div class="menu-user"><span class="avatar">${esc((em.charAt(0) || '?').toUpperCase())}</span><div><b>${esc(em)}</b><small>Conta conectada</small></div></div>
+    <button class="menu-item" data-m="skin" type="button">${ic('palette')}<span>Aparência</span></button>
+    <button class="menu-item" data-m="sync" type="button">${ic('refresh')}<span>Atualizar lista</span></button>
+    <button class="menu-item danger" data-m="out" type="button">${ic('logout')}<span>Sair</span></button>
+    <div class="btns"><button class="btn ghost" id="menuClose" type="button">Fechar</button></div>`);
+  m.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.m;
+    if(a === 'skin') return openSkinModal();
+    closeModal();
+    if(a === 'sync') doSync(); else doLogout();
+  }));
+  $('#menuClose', m).addEventListener('click', closeModal);
+}
+$('#menuBtn').addEventListener('click', openMenuModal);
+$('#list').addEventListener('keydown', e => {
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.item-head')){ e.preventDefault(); e.target.click(); }
+});
 
 /* ---------- início ---------- */
 hydrateIcons();
