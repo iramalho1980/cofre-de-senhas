@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090b">
 <meta name="color-scheme" content="dark">
+<script>try{document.documentElement.dataset.skin=localStorage.getItem('cofre_skin')||'menta'}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -300,6 +301,68 @@ button,.icon-btn,.gcard,.item-head{touch-action:manipulation}
   .sheet .btns .btn{height:50px}
   .btn{height:48px}
 }
+
+/* ===== seletor de aparência ===== */
+.skin-opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--field);text-align:left;margin-bottom:10px;transition:border-color .2s,background .2s}
+.skin-opt b{display:block;font-weight:500;font-size:15px}
+.skin-opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.skin-opt .sw{display:flex;flex:none;padding-right:8px}
+.skin-opt .sw i{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.18);margin-right:-9px}
+.skin-opt .grow{flex:1;min-width:0}
+.skin-opt .ok{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#03201a;opacity:0;flex:none}
+.skin-opt .ok svg{width:13px;height:13px;stroke-width:3}
+.skin-opt.on{border-color:var(--accent)}
+.skin-opt.on .ok{opacity:1}
+
+/* ===== skin One UI (cinza suave, cartões em pílula) ===== */
+html[data-skin="oneui"]{--bg:#2b2b2d;--text:#f2f2f3;--muted:#a8a8ad;--accent:#e8e8e8;--accent-2:#ffffff;--glass:rgba(22,22,24,.5);--glass-strong:rgba(255,255,255,.1);--line:rgba(255,255,255,.04);--field:rgba(18,18,20,.5);--danger:#ff7a8a}
+html[data-skin="oneui"] body::before{background:linear-gradient(180deg,#252527 0%,#353537 45%,#47474a 100%)}
+html[data-skin="oneui"] .glass{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-color:rgba(255,255,255,.03)}
+html[data-skin="oneui"] .topbar{background:rgba(37,37,39,.72);border-bottom-color:transparent}
+html[data-skin="oneui"] #modal{background:rgba(10,10,12,.55)}
+html[data-skin="oneui"] .sheet{background:rgba(46,46,48,.97);border-radius:34px}
+html[data-skin="oneui"] .auth-card{border-radius:38px;background:rgba(24,24,26,.55)}
+html[data-skin="oneui"] .card,html[data-skin="oneui"] .empty{border-radius:30px}
+html[data-skin="oneui"] .item{border-radius:30px}
+html[data-skin="oneui"] .gcard{border-radius:28px}
+html[data-skin="oneui"] .skin-opt{border-radius:26px}
+html[data-skin="oneui"] .input{border-radius:999px}
+html[data-skin="oneui"] .input input,html[data-skin="oneui"] .input select{padding-left:20px}
+html[data-skin="oneui"] .input .icon-btn{margin-right:5px}
+html[data-skin="oneui"] .row{border-radius:999px;padding-left:18px}
+html[data-skin="oneui"] .btn{border-radius:999px}
+html[data-skin="oneui"] .icon-btn,html[data-skin="oneui"] .item .av,html[data-skin="oneui"] .brand-mark,html[data-skin="oneui"] .emojis button{border-radius:50%}
+html[data-skin="oneui"] .item .av{background:rgba(255,255,255,.1);border-color:transparent}
+html[data-skin="oneui"] .brand-mark{background:#e8e8e8;color:#2a2a2c;border:0;box-shadow:none}
+html[data-skin="oneui"] .btn.primary{background:#e8e8e8;color:#1c1c1e;box-shadow:none}
+html[data-skin="oneui"] .btn.primary:hover{filter:none;background:#fff;box-shadow:none}
+html[data-skin="oneui"] .btn.ghost{background:rgba(255,255,255,.1);border-color:transparent}
+html[data-skin="oneui"] .btn.ghost:hover{background:rgba(255,255,255,.16)}
+html[data-skin="oneui"] .btn.danger{background:rgba(255,122,138,.12);border-color:transparent}
+html[data-skin="oneui"] .fab{background:#e8e8e8;color:#1c1c1e;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+html[data-skin="oneui"] .fab:hover{background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+html[data-skin="oneui"] .gcard:hover,html[data-skin="oneui"] .item:hover{border-color:rgba(255,255,255,.14);transform:none}
+html[data-skin="oneui"] .gcard.active{background:#e8e8e8;color:#1c1c1e;border-color:transparent;box-shadow:none}
+html[data-skin="oneui"] .gcard.active .ct{color:#5c5c61}
+html[data-skin="oneui"] .gcard.new{background:transparent;border:1.5px dashed rgba(255,255,255,.22)}
+html[data-skin="oneui"] .item.open{border-color:transparent;background:rgba(52,52,55,.9)}
+html[data-skin="oneui"] .item.open .chev{color:#fff}
+html[data-skin="oneui"] .input:focus-within{border-color:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+html[data-skin="oneui"] .check input:checked+.box{background:#e8e8e8;border-color:#e8e8e8;box-shadow:none}
+html[data-skin="oneui"] .check .box svg{color:#1c1c1e}
+html[data-skin="oneui"] .icon-btn:hover{color:#fff;background:rgba(255,255,255,.1)}
+html[data-skin="oneui"] .icon-btn.danger:hover{color:var(--danger);background:rgba(255,122,138,.12)}
+html[data-skin="oneui"] .field>label,html[data-skin="oneui"] .lbl,html[data-skin="oneui"] .check,html[data-skin="oneui"] .section-title h2,html[data-skin="oneui"] .list-head,html[data-skin="oneui"] .row .val,html[data-skin="oneui"] .sheet p{color:#dcdce0}
+html[data-skin="oneui"] .row .val.dots{color:#a8a8ad}
+html[data-skin="oneui"] .note{color:#86868b}
+html[data-skin="oneui"] .input input::placeholder{color:#6f6f74}
+html[data-skin="oneui"] .link{color:#fff;text-decoration:underline}
+html[data-skin="oneui"] .skin-opt .ok{color:#1c1c1e}
+html[data-skin="oneui"] #toast{background:rgba(236,236,238,.96);color:#1c1c1e;border-color:transparent}
+html[data-skin="oneui"] #toast.bad{background:#ffc2c9;color:#4a0f19}
+@media (max-width:640px){
+  html[data-skin="oneui"] .sheet{border-radius:34px 34px 0 0}
+}
 </style>
 </head>
 <body>
@@ -361,6 +424,7 @@ button,.icon-btn,.gcard,.item-head{touch-action:manipulation}
     <div class="search">
       <div class="input"><span data-ic="search"></span><input id="q" type="search" placeholder="Buscar senhas…" autocomplete="off"></div>
     </div>
+    <button class="icon-btn" id="skinBtn" title="Aparência" aria-label="Aparência" data-ic="palette"></button>
     <button class="icon-btn" id="sync" title="Atualizar" aria-label="Atualizar" data-ic="refresh"></button>
     <button class="icon-btn" id="logout" title="Sair" aria-label="Sair" data-ic="logout"></button>
   </header>
@@ -408,7 +472,8 @@ const ICONS = {
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   check:'<path d="m5 12 5 5 9-10"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  chev:'<path d="m6 9 6 6 6-6"/>'
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4a4 4 0 0 0 4-4C21 6 17 2 12 2z"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 function hydrateIcons(root=document){
@@ -942,6 +1007,36 @@ function openEntryModal(entry){
     } catch(ex){ $('#eErr', m).textContent = ex.message; $('#eSave', m).disabled = false; }
   });
 }
+
+/* ---------- aparência (skins) ---------- */
+const SKINS = [
+  {id: 'menta', name: 'Menta Glass', desc: 'Vidro escuro com brilho verde-menta', theme: '#06090b', sw: ['#06090b', '#2ee6b6', '#7b61ff']},
+  {id: 'oneui', name: 'One UI', desc: 'Cinza suave com cartões em pílula', theme: '#2b2b2d', sw: ['#2b2b2d', '#e8e8e8', '#47474a']}
+];
+function currentSkin(){ return document.documentElement.dataset.skin || 'menta'; }
+function applySkin(id){
+  if(!SKINS.some(k => k.id === id)) id = 'menta';
+  document.documentElement.dataset.skin = id;
+  try { localStorage.setItem('cofre_skin', id); } catch(e){}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.content = SKINS.find(k => k.id === id).theme;
+}
+function openSkinModal(){
+  const html = `<h3>Aparência</h3>` + SKINS.map(k => `
+    <button class="skin-opt${k.id === currentSkin() ? ' on' : ''}" data-skin-id="${k.id}" type="button">
+      <span class="sw">${k.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>
+      <span class="grow"><b>${esc(k.name)}</b><small>${esc(k.desc)}</small></span>
+      <span class="ok">${ic('check')}</span>
+    </button>`).join('') + `<div class="btns"><button class="btn ghost" id="skinClose" type="button">Fechar</button></div>`;
+  const m = openModal(html);
+  m.querySelectorAll('[data-skin-id]').forEach(b => b.addEventListener('click', () => {
+    applySkin(b.dataset.skinId);
+    m.querySelectorAll('[data-skin-id]').forEach(x => x.classList.toggle('on', x === b));
+  }));
+  $('#skinClose', m).addEventListener('click', closeModal);
+}
+$('#skinBtn').addEventListener('click', openSkinModal);
+applySkin(currentSkin());
 
 /* ---------- início ---------- */
 hydrateIcons();
