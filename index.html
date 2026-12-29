@@ -252,6 +252,54 @@ svg{width:18px;height:18px;flex:none;display:block}
   .add-actions .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v3: lista recolhida, botão flutuante e ajustes mobile ===== */
+body{padding-top:0}
+button,.icon-btn,.gcard,.item-head{touch-action:manipulation}
+.topbar{position:sticky;top:0;z-index:30;margin:0 -16px 6px;padding:calc(10px + var(--sat)) 16px 12px;background:rgba(6,9,11,.62);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.05)}
+#app{padding-bottom:120px}
+
+.items{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;align-items:start}
+.item{padding:0;gap:0;overflow:hidden}
+.item-head{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;text-align:left;min-height:56px;color:inherit}
+.item .av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);flex:none}
+.item .ttl{flex:1;min-width:0;font-size:15.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item.open .ttl{white-space:normal;overflow-wrap:anywhere}
+.item .chev{color:var(--muted);transition:transform .2s,color .2s;flex:none}
+.item .chev svg{width:18px;height:18px}
+.item.open .chev{transform:rotate(180deg);color:var(--accent)}
+.item.open{border-color:rgba(46,230,182,.35)}
+.item-body{display:flex;flex-direction:column;gap:9px;padding:2px 12px 12px;animation:fade .2s ease}
+.item-actions{display:flex;gap:8px;margin-top:2px}
+.item-actions .btn{flex:1;height:42px;font-size:14px;font-weight:400}
+.row{min-height:46px}
+.row .icon-btn{width:40px;height:40px}
+
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + var(--sab));z-index:40;height:58px;min-width:58px;padding:0 16px;border-radius:29px;display:flex;align-items:center;justify-content:center;gap:10px;color:#03201a;font-weight:500;font-size:15px;background:linear-gradient(135deg,#7bf5d9,#2ee6b6 60%,#1fcfa3);box-shadow:0 12px 34px rgba(46,230,182,.38),inset 0 0 0 1px rgba(255,255,255,.2);transition:transform .15s,box-shadow .2s}
+.fab:hover{box-shadow:0 14px 40px rgba(46,230,182,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
+.fab:active{transform:scale(.93)}
+.fab svg{width:26px;height:26px;stroke-width:2.2}
+.fab-txt{display:none}
+#toast{bottom:calc(94px + var(--sab))}
+.sheet .strength{max-width:none;margin-top:2px}
+
+@media (min-width:641px){
+  .topbar{border-radius:0 0 20px 20px}
+  .fab-txt{display:inline}
+  .fab{padding:0 24px 0 18px}
+  .fab svg{width:22px;height:22px}
+}
+@media (max-width:640px){
+  .topbar{margin:0 -14px 4px;padding-left:14px;padding-right:14px;gap:10px}
+  .brand small{max-width:150px}
+  .gcard{min-width:94px;padding:10px 12px}
+  .section-title{margin:14px 2px 8px}
+  .list-head{margin-bottom:8px}
+  .sheet{overscroll-behavior:contain;max-height:90dvh}
+  .sheet::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:-10px auto 16px}
+  .sheet .btns .btn{height:50px}
+  .btn{height:48px}
+}
 </style>
 </head>
 <body>
@@ -317,42 +365,12 @@ svg{width:18px;height:18px;flex:none;display:block}
     <button class="icon-btn" id="logout" title="Sair" aria-label="Sair" data-ic="logout"></button>
   </header>
 
-  <section class="card glass" aria-label="Nova senha">
-    <div class="lbl" style="font-size:15px;font-weight:500;margin-bottom:14px;color:var(--text)">Nova senha</div>
-    <form id="addForm" autocomplete="off">
-      <div class="add-grid">
-        <div class="field">
-          <label for="aDesc">Descrição</label>
-          <div class="input"><input id="aDesc" maxlength="200" placeholder="Ex.: Banco, Netflix, Loja X" autocomplete="off"></div>
-        </div>
-        <div class="field">
-          <label for="aUser">Login <span style="color:var(--muted)">(opcional)</span></label>
-          <div class="input"><input id="aUser" maxlength="200" placeholder="usuário ou e-mail" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
-        </div>
-        <div class="field">
-          <label for="aPass">Senha</label>
-          <div class="input">
-            <input id="aPass" type="password" maxlength="1000" placeholder="Digite ou gere uma senha" autocomplete="new-password" autocapitalize="none" spellcheck="false">
-            <button class="icon-btn" type="button" data-eye="aPass" aria-label="Mostrar senha"></button>
-            <button class="icon-btn" type="button" id="aGen" title="Gerar senha forte" aria-label="Gerar senha forte" data-ic="refresh"></button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="aGroup">Grupo</label>
-          <div class="input sel"><select id="aGroup"></select></div>
-        </div>
-      </div>
-      <div class="add-actions">
-        <div class="strength"><div class="bar"><i id="sBar"></i></div><span id="sTxt">&nbsp;</span></div>
-        <button class="btn primary" type="submit"><span data-ic="plus"></span>Salvar senha</button>
-      </div>
-    </form>
-  </section>
-
   <div class="section-title"><h2>Grupos</h2><span class="muted" id="totalTxt"></span></div>
   <div class="groups" id="groups"></div>
 
   <div id="list"></div>
+
+  <button id="fab" class="fab" aria-label="Nova senha"><span data-ic="plus"></span><span class="fab-txt">Nova senha</span></button>
 </div>
 
 <div id="modal" class="hidden"></div>
@@ -389,7 +407,8 @@ const ICONS = {
   refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   check:'<path d="m5 12 5 5 9-10"/>',
-  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 function hydrateIcons(root=document){
@@ -436,7 +455,7 @@ async function idbDel(k){ try { const d = await idb(); return new Promise(res =>
 let sess = null;      // {access, refresh, exp, user:{email}}
 let persisted = false;
 let KEY = null;       // CryptoKey AES-GCM (nunca sai do aparelho)
-const state = { groups: [], entries: [], filter: 'all', q: '', revealed: new Set(), loadedAt: 0 };
+const state = { groups: [], entries: [], filter: 'all', q: '', revealed: new Set(), open: new Set(), loadedAt: 0 };
 const EMOJIS = ['🔑','⭐','🛒','🏦','💼','🏠','🎮','📱','✉️','🎓','✈️','❤️','💳','🎬','🛠️','🔒'];
 
 /* ---------- configuração ---------- */
@@ -587,7 +606,7 @@ function showApp(){
 function dropSession(){
   sess = null; KEY = null; persisted = false;
   localStorage.removeItem('cofre_sb'); idbDel('key');
-  state.entries = []; state.groups = []; state.revealed.clear();
+  state.entries = []; state.groups = []; state.revealed.clear(); state.open.clear();
 }
 
 $('#setupForm').addEventListener('submit', e => {
@@ -636,7 +655,7 @@ $('#authForm').addEventListener('submit', async e => {
     KEY = key; persisted = remember;
     sess = {user: {email}};
     setSession(r);
-    if(remember){ try { await idbSet('key', KEY); } catch(ex){ persisted = false; localStorage.removeItem('cofre_sb'); } }
+    if(remember){ try { await Promise.race([idbSet('key', KEY), new Promise((_, rej) => setTimeout(rej, 2500))]); } catch(ex){ persisted = false; localStorage.removeItem('cofre_sb'); } }
     $('#pass').value = ''; $('#pass2').value = '';
     await enterApp();
   } catch(ex){ err.textContent = ex.message; }
@@ -676,14 +695,7 @@ async function refresh(){
   if(typeof state.filter === 'number' && !groupById(state.filter)) state.filter = 'all';
   renderAll();
 }
-function renderAll(){ renderGroupSelect(); renderGroups(); renderList(); }
-
-function renderGroupSelect(){
-  const sel = $('#aGroup'); const cur = sel.value;
-  sel.innerHTML = '<option value="">Sem grupo</option>' + state.groups.map(g => `<option value="${g.id}">${esc(g.emoji)} ${esc(g.name)}</option>`).join('');
-  if(typeof state.filter === 'number') sel.value = String(state.filter);
-  else if([...sel.options].some(o => o.value === cur)) sel.value = cur;
-}
+function renderAll(){ renderGroups(); renderList(); }
 
 function renderGroups(){
   const count = id => state.entries.filter(e => id === 'all' ? true : id === 'none' ? !e.group_id : e.group_id === id).length;
@@ -700,25 +712,26 @@ $('#groups').addEventListener('click', e => {
   const v = b.dataset.g;
   if(v === 'new') return openGroupModal();
   state.filter = (v === 'all' || v === 'none') ? v : Number(v);
-  renderGroupSelect(); renderGroups(); renderList();
+  renderGroups(); renderList();
 });
 
-function itemHtml(e){
-  const shown = state.revealed.has(e.id);
-  return `<article class="item glass" data-id="${e.id}">
-    <div class="item-top">
-      <div class="ttl"><b>${esc(e.description)}</b></div>
-      <div class="acts">
-        <button class="icon-btn" data-act="edit" title="Editar" aria-label="Editar">${ic('edit')}</button>
-        <button class="icon-btn danger" data-act="del" title="Excluir" aria-label="Excluir">${ic('trash')}</button>
-      </div>
-    </div>
+function itemHtml(e, still){
+  const open = state.open.has(e.id), shown = state.revealed.has(e.id);
+  const g = groupById(e.group_id);
+  const body = !open ? '' : `<div class="item-body">
     ${e.username ? `<div class="row"><span class="tag">${ic('user').replace('<svg','<svg style="width:14px;height:14px;display:inline;vertical-align:-2px"')}</span><span class="val">${esc(e.username)}</span><button class="icon-btn" data-act="copyu" title="Copiar login" aria-label="Copiar login">${ic('copy')}</button></div>` : ''}
     <div class="row">
       <span class="val mono${shown ? '' : ' dots'}">${shown ? esc(e.password) : '••••••••••'}</span>
       <button class="icon-btn" data-act="eye" title="${shown ? 'Ocultar' : 'Mostrar'}" aria-label="${shown ? 'Ocultar' : 'Mostrar'} senha">${ic(shown ? 'eyeoff' : 'eye')}</button>
       <button class="icon-btn" data-act="copyp" title="Copiar senha" aria-label="Copiar senha">${ic('copy')}</button>
     </div>
+    <div class="item-actions">
+      <button class="btn ghost" data-act="edit">${ic('edit')}Editar</button>
+      <button class="btn danger" data-act="del">${ic('trash')}Excluir</button>
+    </div>
+  </div>`;
+  return `<article class="item glass${open ? ' open' : ''}" data-id="${e.id}"${still ? ' style="animation:none"' : ''}>
+    <button class="item-head" data-act="toggle" aria-expanded="${open}"><span class="av">${g ? esc(g.emoji) : '🔑'}</span><span class="ttl">${esc(e.description)}</span><span class="chev">${ic('chev')}</span></button>${body}
   </article>`;
 }
 
@@ -738,7 +751,7 @@ function renderList(){
   const cur = typeof state.filter === 'number' ? groupById(state.filter) : null;
 
   if(!state.entries.length && !state.groups.length){
-    box.innerHTML = `<div class="empty glass"><div class="big">🔐</div>Seu cofre está vazio.<br>Salve sua primeira senha acima e crie grupos como “Importantes” ou “Lojas”.</div>`;
+    box.innerHTML = `<div class="empty glass"><div class="big">🔐</div>Seu cofre está vazio.<br>Toque no botão + para salvar sua primeira senha e crie grupos como “Importantes” ou “Lojas”.</div>`;
     return;
   }
   if(!items.length){
@@ -771,13 +784,18 @@ $('#list').addEventListener('click', async e => {
   const card = b.closest('.item'); const id = Number(card.dataset.id);
   const entry = state.entries.find(x => x.id === id); if(!entry) return;
   const act = b.dataset.act;
-  if(act === 'eye'){ state.revealed.has(id) ? state.revealed.delete(id) : state.revealed.add(id); card.outerHTML = itemHtml(entry).replace('class="item glass"', 'class="item glass" style="animation:none"'); }
+  const redraw = () => { card.outerHTML = itemHtml(entry, true); };
+  if(act === 'toggle'){
+    if(state.open.has(id)){ state.open.delete(id); state.revealed.delete(id); } else state.open.add(id);
+    redraw();
+  }
+  else if(act === 'eye'){ state.revealed.has(id) ? state.revealed.delete(id) : state.revealed.add(id); redraw(); }
   else if(act === 'copyp') copyText(entry.password);
   else if(act === 'copyu') copyText(entry.username);
   else if(act === 'edit') openEntryModal(entry);
   else if(act === 'del'){
     if(await confirmBox(`Excluir a senha “${entry.description}”? Essa ação não pode ser desfeita.`, 'Excluir')){
-      try { await store.delEntry(id); state.entries = state.entries.filter(x => x.id !== id); state.revealed.delete(id); renderAll(); toast('Senha excluída'); }
+      try { await store.delEntry(id); state.entries = state.entries.filter(x => x.id !== id); state.revealed.delete(id); state.open.delete(id); renderAll(); toast('Senha excluída'); }
       catch(ex){ toast(ex.message, true); }
     }
   }
@@ -785,35 +803,55 @@ $('#list').addEventListener('click', async e => {
 
 $('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
 
-/* ---------- nova senha ---------- */
+/* ---------- nova senha (popup) ---------- */
 function updateStrength(inp, bar, txt){
-  const s = strength(inp.value);
-  bar.style.width = s.w + '%'; bar.style.background = s.c; txt.textContent = s.t;
+  const st = strength(inp.value);
+  bar.style.width = st.w + '%'; bar.style.background = st.c; txt.textContent = st.t;
 }
-$('#aPass').addEventListener('input', () => updateStrength($('#aPass'), $('#sBar'), $('#sTxt')));
-$('#aGen').addEventListener('click', () => {
-  const inp = $('#aPass'); inp.value = generatePassword(); inp.type = 'text';
-  $('[data-eye="aPass"]').innerHTML = ic('eyeoff');
-  updateStrength(inp, $('#sBar'), $('#sTxt'));
-});
-$('#addForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const description = $('#aDesc').value.trim(), password = $('#aPass').value;
-  if(!description){ toast('Preencha a descrição', true); $('#aDesc').focus(); return; }
-  if(!password){ toast('Preencha a senha', true); $('#aPass').focus(); return; }
-  const btn = $('#addForm button[type=submit]'); btn.disabled = true;
-  try {
-    const gv = $('#aGroup').value;
-    const created = await store.addEntry({description, username: $('#aUser').value.trim(), password}, gv ? Number(gv) : null);
-    state.entries.unshift(created);
-    $('#aDesc').value = ''; $('#aUser').value = ''; $('#aPass').value = ''; $('#aPass').type = 'password';
-    $('[data-eye="aPass"]').innerHTML = ic('eye');
-    updateStrength($('#aPass'), $('#sBar'), $('#sTxt'));
-    renderGroups(); renderList(); toast('Senha salva!');
-    $('#aDesc').focus();
-  } catch(ex){ toast(ex.message, true); }
-  btn.disabled = false;
-});
+function openAddModal(){
+  const sel = typeof state.filter === 'number' ? state.filter : '';
+  const m = openModal(`
+    <h3>Nova senha</h3>
+    <form id="addForm" autocomplete="off" novalidate>
+      <div class="field"><label for="aDesc">Descrição</label><div class="input"><input id="aDesc" maxlength="200" placeholder="Ex.: Banco, Netflix, Loja X" autocomplete="off"></div></div>
+      <div class="field"><label for="aUser">Login <span style="color:var(--muted)">(opcional)</span></label><div class="input"><input id="aUser" maxlength="200" placeholder="usuário ou e-mail" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
+      <div class="field">
+        <label for="aPass">Senha</label>
+        <div class="input">
+          <input id="aPass" type="password" maxlength="1000" placeholder="Digite ou gere uma senha" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+          <button class="icon-btn" type="button" data-eye="aPass" aria-label="Mostrar senha"></button>
+          <button class="icon-btn" type="button" id="aGen" title="Gerar senha forte" aria-label="Gerar senha forte">${ic('refresh')}</button>
+        </div>
+        <div class="strength"><div class="bar"><i id="sBar"></i></div><span id="sTxt">&nbsp;</span></div>
+      </div>
+      <div class="field"><label for="aGroup">Grupo</label><div class="input sel"><select id="aGroup"><option value="">Sem grupo</option>${state.groups.map(g => `<option value="${g.id}"${g.id === sel ? ' selected' : ''}>${esc(g.emoji)} ${esc(g.name)}</option>`).join('')}</select></div></div>
+      <div class="err" id="aErr"></div>
+      <div class="btns"><button class="btn ghost" type="button" id="aCancel">Cancelar</button><button class="btn primary" type="submit" id="aSave">Salvar senha</button></div>
+    </form>`);
+  $('#aCancel', m).addEventListener('click', closeModal);
+  $('#aPass', m).addEventListener('input', () => updateStrength($('#aPass', m), $('#sBar', m), $('#sTxt', m)));
+  $('#aGen', m).addEventListener('click', () => {
+    const inp = $('#aPass', m); inp.value = generatePassword(); inp.type = 'text';
+    $('[data-eye="aPass"]', m).innerHTML = ic('eyeoff');
+    updateStrength(inp, $('#sBar', m), $('#sTxt', m));
+  });
+  $('#addForm', m).addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('#aErr', m); err.textContent = '';
+    const description = $('#aDesc', m).value.trim(), password = $('#aPass', m).value;
+    if(!description){ err.textContent = 'Preencha a descrição.'; $('#aDesc', m).focus(); return; }
+    if(!password){ err.textContent = 'Preencha a senha.'; $('#aPass', m).focus(); return; }
+    const btn = $('#aSave', m); btn.disabled = true;
+    try {
+      const gv = $('#aGroup', m).value;
+      const created = await store.addEntry({description, username: $('#aUser', m).value.trim(), password}, gv ? Number(gv) : null);
+      state.entries.unshift(created);
+      closeModal(); renderGroups(); renderList(); toast('Senha salva!');
+    } catch(ex){ err.textContent = ex.message; btn.disabled = false; }
+  });
+  setTimeout(() => $('#aDesc', m).focus(), 60);
+}
+$('#fab').addEventListener('click', openAddModal);
 
 /* ---------- modais ---------- */
 function openModal(html){
