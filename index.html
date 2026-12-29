@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06090b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="color-scheme" content="dark">
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('cofre_skin')||'menta'}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta id="sbs" name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cofre">
 <meta name="format-detection" content="telephone=no">
 <title>Cofre de Senhas</title>
@@ -610,6 +612,26 @@ html[data-skin="branco"] .gcard .ct{background:rgba(30,60,100,.08)}
   .item-head{min-height:76px}
   .sheet{max-width:480px}
 }
+
+/* ===== v5: seletor de skin visível e conforto no celular ===== */
+.fab-txt{display:inline}
+.fab{padding:0 22px 0 18px}
+.fab svg{width:22px;height:22px}
+.hdr-btn{flex:none;width:42px;height:42px;border-radius:50%;background:var(--glass-strong);border:1px solid var(--line);color:var(--text)}
+.hdr-btn svg{width:20px;height:20px}
+.skin-corner{position:fixed;top:calc(12px + var(--sat));right:calc(14px + env(safe-area-inset-right));z-index:20;width:44px;height:44px;border-radius:50%;background:var(--glass-strong);border:1px solid var(--line);color:var(--text)}
+.skin-corner svg{width:20px;height:20px}
+.icon-btn.ok{color:#3dd598!important}
+html{overscroll-behavior-y:none}
+@media (max-width:640px){
+  .brand{display:none}
+  .topbar{gap:8px}
+  .sheet{max-height:calc(100% - 12px)}
+  .item .quick{width:44px;height:44px}
+  .row .icon-btn{width:44px;height:44px}
+  .item-actions .btn{height:46px}
+  .fab{height:56px;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + var(--sab))}
+}
 </style>
 </head>
 <body>
@@ -629,6 +651,7 @@ html[data-skin="branco"] .gcard .ct{background:rgba(30,60,100,.08)}
 
 <!-- ===================== LOGIN ===================== -->
 <main id="auth" class="hidden">
+  <button class="icon-btn skin-corner" id="authSkinBtn" title="Aparência (skins)" aria-label="Aparência (skins)" data-ic="palette"></button>
   <form class="auth-card glass" id="authForm" autocomplete="on" novalidate>
     <div class="brand-mark" id="authIcon"></div>
     <h1 id="authTitle">Bem-vindo de volta</h1>
@@ -671,6 +694,7 @@ html[data-skin="branco"] .gcard .ct{background:rgba(30,60,100,.08)}
     <div class="search">
       <div class="input"><span data-ic="search"></span><input id="q" type="search" placeholder="Buscar senhas…" autocomplete="off" enterkeyhint="search"></div>
     </div>
+    <button class="icon-btn hdr-btn" id="skinBtn" title="Aparência (skins)" aria-label="Aparência (skins)" data-ic="palette"></button>
     <button class="avatar-btn" id="menuBtn" aria-label="Menu da conta"><span id="avatarLetter">?</span></button>
   </header>
 
@@ -1110,8 +1134,8 @@ $('#list').addEventListener('click', async e => {
     redraw();
   }
   else if(act === 'eye'){ state.revealed.has(id) ? state.revealed.delete(id) : state.revealed.add(id); redraw(); }
-  else if(act === 'copyp') copyText(entry.password);
-  else if(act === 'copyu') copyText(entry.username);
+  else if(act === 'copyp'){ copyText(entry.password); flashOk(b); }
+  else if(act === 'copyu'){ copyText(entry.username); flashOk(b); }
   else if(act === 'edit') openEntryModal(entry);
   else if(act === 'del'){
     if(await confirmBox(`Excluir a senha “${entry.description}”? Essa ação não pode ser desfeita.`, 'Excluir')){
@@ -1174,12 +1198,39 @@ function openAddModal(){
 $('#fab').addEventListener('click', openAddModal);
 
 /* ---------- modais ---------- */
+function syncVV(){
+  const vv = window.visualViewport, m = $('#modal');
+  if(!vv || m.classList.contains('hidden')) return;
+  m.style.top = vv.offsetTop + 'px'; m.style.height = vv.height + 'px'; m.style.bottom = 'auto';
+}
+if(window.visualViewport){ visualViewport.addEventListener('resize', syncVV); visualViewport.addEventListener('scroll', syncVV); }
+function enableSwipeClose(sheet){
+  if(!window.matchMedia('(max-width:640px)').matches) return;
+  let y0 = null, dy = 0;
+  sheet.addEventListener('touchstart', e => {
+    const r = sheet.getBoundingClientRect(), t = e.touches[0];
+    if(t.clientY - r.top < 56 && sheet.scrollTop === 0){ y0 = t.clientY; dy = 0; sheet.style.transition = 'none'; }
+  }, {passive: true});
+  sheet.addEventListener('touchmove', e => {
+    if(y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+  }, {passive: true});
+  const end = () => {
+    if(y0 === null) return;
+    sheet.style.transition = 'transform .2s';
+    if(dy > 110){ sheet.style.transform = 'translateY(100%)'; setTimeout(closeModal, 180); } else sheet.style.transform = '';
+    y0 = null;
+  };
+  sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
+}
 function openModal(html){
   const m = $('#modal'); m.innerHTML = `<div class="sheet glass" role="dialog" aria-modal="true">${html}</div>`;
   hydrateIcons(m); m.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  syncVV(); enableSwipeClose(m.firstElementChild);
   return m;
 }
-function closeModal(){ const m = $('#modal'); m.classList.add('hidden'); m.innerHTML = ''; document.body.style.overflow = ''; }
+function closeModal(){ const m = $('#modal'); m.classList.add('hidden'); m.innerHTML = ''; m.style.top = m.style.height = m.style.bottom = ''; document.body.style.overflow = ''; }
 $('#modal').addEventListener('mousedown', e => { if(e.target.id === 'modal') closeModal(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#modal').classList.contains('hidden')) closeModal(); });
 
@@ -1279,6 +1330,8 @@ function applySkin(id){
   try { localStorage.setItem('cofre_skin', id); } catch(e){}
   const meta = document.querySelector('meta[name="theme-color"]');
   if(meta) meta.content = SKINS.find(k => k.id === id).theme;
+  const sbs = document.getElementById('sbs');
+  if(sbs) sbs.content = id === 'branco' ? 'default' : 'black-translucent';
 }
 function openSkinModal(){
   const html = `<h3>Aparência</h3>` + SKINS.map(k => `
@@ -1317,6 +1370,15 @@ $('#menuBtn').addEventListener('click', openMenuModal);
 $('#list').addEventListener('keydown', e => {
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches('.item-head')){ e.preventDefault(); e.target.click(); }
 });
+
+/* ---------- atalhos de aparência e feedback de cópia ---------- */
+function flashOk(btn){
+  if(!btn || !btn.classList.contains('icon-btn')) return;
+  btn.innerHTML = ic('check'); btn.classList.add('ok');
+  setTimeout(() => { if(btn.isConnected){ btn.innerHTML = ic('copy'); btn.classList.remove('ok'); } }, 1400);
+}
+$('#skinBtn').addEventListener('click', openSkinModal);
+$('#authSkinBtn').addEventListener('click', openSkinModal);
 
 /* ---------- início ---------- */
 hydrateIcons();
